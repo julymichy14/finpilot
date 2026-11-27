@@ -1,0 +1,122 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-color",
+        "value": "#2f7d62",
+        "createdAt": "2026-11-27T11:32:04.032Z",
+        "reason": "Claude: user-data category swatch from defaultCategories.ts, not an interface token"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#3d8a8a",
+        "createdAt": "2026-11-27T11:32:04.049Z",
+        "reason": "Claude: user-data category swatch from defaultCategories.ts, not an interface token"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#5a8f5a",
+        "createdAt": "2026-11-27T11:32:04.066Z",
+        "reason": "Claude: user-data category swatch from defaultCategories.ts, not an interface token"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#6b7f75",
+        "createdAt": "2026-11-27T11:32:04.083Z",
+        "reason": "Claude: user-data category swatch from defaultCategories.ts, not an interface token"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#8a5a44",
+        "createdAt": "2026-11-27T11:32:04.101Z",
+        "reason": "Claude: user-data category swatch from defaultCategories.ts, not an interface token"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#4f6475",
+        "createdAt": "2026-11-27T11:32:04.119Z",
+        "reason": "Claude: user-data category swatch from defaultCategories.ts, not an interface token"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#4a6a8a",
+        "createdAt": "2026-11-27T11:32:04.136Z",
+        "reason": "Claude: user-data category swatch from defaultCategories.ts, not an interface token"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#5f7470",
+        "createdAt": "2026-11-27T11:32:04.154Z",
+        "reason": "Claude: user-data category swatch from defaultCategories.ts, not an interface token"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#5a8a4a",
+        "createdAt": "2026-11-27T11:32:04.173Z",
+        "reason": "Claude: user-data category swatch from defaultCategories.ts, not an interface token"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#8a7a4a",
+        "createdAt": "2026-11-27T11:32:04.192Z",
+        "reason": "Claude: user-data category swatch from defaultCategories.ts, not an interface token"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#4a7a8a",
+        "createdAt": "2026-11-27T11:32:04.215Z",
+        "reason": "Claude: user-data category swatch from defaultCategories.ts, not an interface token"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#3a6a9a",
+        "createdAt": "2026-11-27T11:32:04.236Z",
+        "reason": "Claude: user-data category swatch from defaultCategories.ts, not an interface token"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#9a5a4f",
+        "createdAt": "2026-11-27T11:32:04.259Z",
+        "reason": "Claude: user-data category swatch from defaultCategories.ts, not an interface token"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#a0663c",
+        "createdAt": "2026-11-27T11:32:04.292Z",
+        "reason": "Claude: user-data category swatch from defaultCategories.ts, not an interface token"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#9a6a4a",
+        "createdAt": "2026-11-27T11:32:04.320Z",
+        "reason": "Claude: user-data category swatch from defaultCategories.ts, not an interface token"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#4a8a7a",
+        "createdAt": "2026-11-27T11:32:04.342Z",
+        "reason": "Claude: user-data category swatch from defaultCategories.ts, not an interface token"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#a04a4a",
+        "createdAt": "2026-11-27T11:32:04.361Z",
+        "reason": "Claude: user-data category swatch from defaultCategories.ts, not an interface token"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#7a7a7a",
+        "createdAt": "2026-11-27T11:32:04.386Z",
+        "reason": "Claude: user-data category swatch from defaultCategories.ts, not an interface token"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#8a8a80",
+        "createdAt": "2026-11-27T11:32:04.414Z",
+        "reason": "Claude: user-data category swatch from defaultCategories.ts, not an interface token"
+      }
+    ]
+  }
+}

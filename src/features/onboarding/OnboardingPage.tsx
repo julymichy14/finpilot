@@ -205,7 +205,7 @@ function RecurringStep({ kind }: { kind: 'income' | 'expense' }) {
         <CardDescription>{kind === 'income' ? t('onboarding.incomeIntro') : t('onboarding.billsIntro')}</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-3">
-        <RecurringSection title="" items={items} empty={t('onboarding.empty')} onEdit={(r) => setEditing({ existing: r })} />
+        <RecurringSection title={kind === 'income' ? t('recurring.incomeSection') : t('recurring.billsSection')} items={items} empty={t('onboarding.empty')} onEdit={(r) => setEditing({ existing: r })} />
         <Button variant="outline" onClick={() => setEditing({})} className="w-fit">
           <Plus className="size-4" />
           {kind === 'income' ? t('recurring.addIncome') : t('recurring.addBill')}

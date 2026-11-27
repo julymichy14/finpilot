@@ -1,7 +1,8 @@
-import { ArrowLeftRight, Download, Plus, Search, Upload } from 'lucide-react'
+import { ArrowLeftRight, Download, Plus, Repeat, Search, Upload } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { NativeSelect } from '@/components/form/fields'
+import { BoardFrame } from '@/components/BoardFrame'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Money } from '@/components/Money'
 import { EmptyState, ErrorState, PageSkeleton } from '@/components/states'
@@ -17,6 +18,7 @@ import { useFormat } from '@/hooks/useFormat'
 import { useI18n, type TKey } from '@/i18n'
 import { categoryLabel } from '@/features/shared/labels'
 import { downloadFile } from '@/lib/download'
+import { cn } from '@/lib/utils'
 import type { Account, Category, Transaction, TxKind } from '@/types/db'
 import { refundPreset } from './TransactionForm'
 import { mapImportRows, parseCSV, transactionsToCSV, type ImportResult } from './csv'
@@ -24,7 +26,7 @@ import { mapImportRows, parseCSV, transactionsToCSV, type ImportResult } from '.
 const KINDS: TxKind[] = ['expense', 'income', 'transfer', 'refund', 'adjustment', 'debt_repayment']
 
 /** Signed amount from the point of view of the listed account (for display). */
-function displayAmount(tx: Transaction, accountsById: Map<string, Account>): { minor: number; currency: Account['currency']; tone: 'positive' | 'negative' | 'muted' } {
+function displayAmount(tx: Transaction, accountsById: Map<string, Account>): { minor: number; currency: Account['currency']; tone: 'positive' | 'none' | 'muted' } {
   const acc = accountsById.get(tx.account_id)
   const ccy = acc?.currency ?? tx.currency
   const amt = tx.settled_amount_minor ?? tx.account_amount_minor
@@ -34,7 +36,8 @@ function displayAmount(tx: Transaction, accountsById: Map<string, Account>): { m
       return { minor: amt, currency: ccy, tone: 'positive' }
     case 'expense':
     case 'debt_repayment':
-      return { minor: -amt, currency: ccy, tone: 'negative' }
+      // Spending is normal, not an alarm: plain ink. Orange is reserved for change and alerts.
+      return { minor: -amt, currency: ccy, tone: 'none' }
     case 'adjustment':
       return { minor: amt, currency: ccy, tone: 'muted' }
     case 'transfer':
@@ -184,25 +187,30 @@ export function TransactionsPage() {
       ) : filtered.length === 0 ? (
         <p className="py-10 text-center text-sm text-muted-foreground">{t('common.noResults')}</p>
       ) : (
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
-          {grouped.map(([day, txs]) => (
-            <section key={day}>
-              <h2 className="mb-1.5 px-1 text-xs font-medium text-muted-foreground">{date(day, 'long')}</h2>
-              <Card className="gap-0 divide-y p-0">
-                {txs.map((tx) => (
-                  <TransactionRow
-                    key={tx.id}
-                    tx={tx}
-                    accountsById={accountsById}
-                    categoriesById={categoriesById}
-                    onOpen={() => openTransaction({ existing: tx })}
-                    onRefund={() => openTransaction({ preset: refundPreset(tx) })}
-                  />
-                ))}
-              </Card>
-            </section>
-          ))}
-        </div>
+        <BoardFrame title={t('transactions.title')} aside={t('transactions.count', { count: filtered.length })}>
+          <div className="board-label hidden h-9 grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,14rem)_9rem] items-center gap-x-4 border-b px-4 text-muted-foreground md:grid" aria-hidden>
+            <span>{t('overview.colDate')}</span>
+            <span>{t('overview.colItem')}</span>
+            <span>{t('common.account')}</span>
+            <span className="text-right">{t('overview.colAmount')}</span>
+          </div>
+          <ul>
+            {grouped.map(([day, txs]) =>
+              txs.map((tx, i) => (
+                <TransactionRow
+                  key={tx.id}
+                  tx={tx}
+                  dateLabel={i === 0 ? date(day, 'short') : null}
+                  firstOfDay={i === 0}
+                  accountsById={accountsById}
+                  categoriesById={categoriesById}
+                  onOpen={() => openTransaction({ existing: tx })}
+                  onRefund={() => openTransaction({ preset: refundPreset(tx) })}
+                />
+              )),
+            )}
+          </ul>
+        </BoardFrame>
       )}
 
       {importOpen && <ImportDialog categories={categories} onClose={() => setImportOpen(false)} />}
@@ -212,12 +220,16 @@ export function TransactionsPage() {
 
 function TransactionRow({
   tx,
+  dateLabel,
+  firstOfDay,
   accountsById,
   categoriesById,
   onOpen,
   onRefund,
 }: {
   tx: Transaction
+  dateLabel: string | null
+  firstOfDay: boolean
   accountsById: Map<string, Account>
   categoriesById: Map<string, Category>
   onOpen: () => void
@@ -230,44 +242,41 @@ function TransactionRow({
   const cat = tx.category_id ? categoriesById.get(tx.category_id) : undefined
   const isCardPayment = tx.kind === 'transfer' && toAcc?.type === 'credit_card'
   const d = displayAmount(tx, accountsById)
-  const title =
-    tx.merchant || tx.description || (isCardPayment ? t('kinds.card_payment') : t(`kinds.${tx.kind}` as TKey))
-  const subtitle = tx.kind === 'transfer' ? `${acc?.name ?? '?'} → ${toAcc?.name ?? '?'}` : [cat ? categoryLabel(cat, tDynamic) : null, acc?.name].filter(Boolean).join(' · ')
+  const title = tx.merchant || tx.description || (isCardPayment ? t('kinds.card_payment') : t(`kinds.${tx.kind}` as TKey))
+  const where = tx.kind === 'transfer' ? `${acc?.name ?? '?'} → ${toAcc?.name ?? '?'}` : (acc?.name ?? '')
+  const what = tx.kind === 'transfer' ? (isCardPayment ? t('kinds.card_payment') : t('kinds.transfer')) : cat ? categoryLabel(cat, tDynamic) : t(`kinds.${tx.kind}` as TKey)
 
   return (
-    <div className="group flex items-center gap-3 px-4 py-3 hover:bg-muted/40">
-      <span
-        className="size-2.5 shrink-0 rounded-full"
-        style={{ backgroundColor: cat?.color ?? 'var(--muted-foreground)' }}
-        aria-hidden
-      />
-      <button type="button" onClick={onOpen} className="min-w-0 flex-1 text-left">
-        <p className="truncate text-sm font-medium">{title}</p>
-        <p className="truncate text-xs text-muted-foreground">
-          {subtitle}
-          {tx.recurring_id && ' · ↻'}
-        </p>
+    <li
+      className={cn(
+        'group relative grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-x-3 px-4 py-2.5 transition-colors hover:bg-accent md:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,14rem)_9rem] md:gap-x-4',
+        firstOfDay && 'border-t first:border-t-0',
+      )}
+    >
+      <span className="board-fig text-lg leading-none font-semibold uppercase">{dateLabel}</span>
+      <button type="button" onClick={onOpen} className="min-w-0 text-left after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-signal">
+        <span className="block truncate font-medium">{title}</span>
+        <span className="flex items-center gap-1.5 truncate text-xs text-muted-foreground">
+          <span className="size-2 shrink-0" style={{ backgroundColor: cat?.color ?? 'var(--input)' }} aria-hidden />
+          {what}
+          <span className="md:hidden">· {where}</span>
+          {tx.recurring_id && <Repeat className="size-3" aria-label={t('nav.recurring')} />}
+        </span>
       </button>
-      <div className="flex shrink-0 flex-col items-end gap-0.5">
-        <Money minor={d.minor} currency={d.currency} tone={d.tone} sign={tx.kind === 'transfer' ? 'auto' : 'exceptZero'} className="text-sm font-medium" />
-        <div className="flex items-center gap-1">
-          {tx.currency !== d.currency && (
-            <span className="num text-[11px] text-muted-foreground">{money(tx.amount_minor, tx.currency)}</span>
-          )}
-          {tx.status !== 'posted' && (
-            <Badge variant={tx.status === 'disputed' ? 'destructive' : 'secondary'} className="h-4 px-1.5 text-[10px]">
-              {t(`statuses.${tx.status}`)}
-            </Badge>
-          )}
-          {isCardPayment && <Badge variant="outline" className="h-4 px-1.5 text-[10px]">{t('kinds.transfer')}</Badge>}
-        </div>
-      </div>
+      <span className="hidden truncate text-sm text-muted-foreground md:block">{where}</span>
+      <span className="flex flex-col items-end gap-0.5">
+        <Money minor={d.minor} currency={d.currency} tone={d.tone} sign={tx.kind === 'transfer' || tx.kind === 'adjustment' ? 'auto' : 'exceptZero'} className="board-fig text-lg font-semibold" />
+        <span className="flex items-center gap-1">
+          {tx.currency !== d.currency && <span className="num text-[11px] text-muted-foreground">{money(tx.amount_minor, tx.currency)}</span>}
+          {tx.status !== 'posted' && <Badge variant={tx.status === 'disputed' ? 'destructive' : 'secondary'}>{t(`statuses.${tx.status}`)}</Badge>}
+        </span>
+      </span>
       {tx.kind === 'expense' && tx.status !== 'refunded' && (
-        <Button variant="ghost" size="sm" className="hidden h-7 text-xs group-hover:inline-flex" onClick={onRefund}>
+        <Button variant="outline" size="sm" className="absolute top-1/2 right-40 z-10 hidden -translate-y-1/2 bg-card text-xs md:group-hover:inline-flex" onClick={onRefund}>
           {t('transactions.refundAction')}
         </Button>
       )}
-    </div>
+    </li>
   )
 }
 

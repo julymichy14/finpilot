@@ -1,9 +1,10 @@
+/** FinPilot mark: a signal-orange plate with a rising route line, like a platform sign. */
 export function Logo({ className = 'size-7' }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <rect width="32" height="32" rx="8" className="fill-primary" />
-      <path d="M8 21.5 13.5 16l4 3.5L24 11" fill="none" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className="stroke-primary-foreground" />
-      <circle cx="24" cy="11" r="2.2" className="fill-primary-foreground" />
+      <rect width="32" height="32" rx="3" className="fill-signal" />
+      <path d="M7 22.5h6.5l5-9H25" fill="none" strokeWidth="2.8" strokeLinecap="square" strokeLinejoin="miter" stroke="#131518" />
+      <path d="M21.5 10 25 13.5 21.5 17" fill="none" strokeWidth="2.8" strokeLinecap="square" stroke="#131518" />
     </svg>
   )
 }

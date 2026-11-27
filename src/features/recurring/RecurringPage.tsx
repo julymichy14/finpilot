@@ -1,11 +1,11 @@
 import { Plus } from 'lucide-react'
 import { useState } from 'react'
+import { BoardFrame } from '@/components/BoardFrame'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Money } from '@/components/Money'
 import { ErrorState, PageSkeleton } from '@/components/states'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { useFinance } from '@/hooks/useFinance'
 import { useFormat } from '@/hooks/useFormat'
@@ -13,6 +13,7 @@ import { useI18n } from '@/i18n'
 import { convertWithLookup } from '@/lib/currency/rates'
 import { addDays, nextOccurrence } from '@/lib/finance/recurrence'
 import { monthlyEquivalent } from '@/lib/finance/schedule'
+import { cn } from '@/lib/utils'
 import type { RecurringTransaction } from '@/types/db'
 import { RecurringForm } from './RecurringForm'
 import { UpcomingList } from './UpcomingList'
@@ -52,14 +53,11 @@ export function RecurringPage() {
           <RecurringSection title={t('recurring.incomeSection')} items={income} empty={t('recurring.emptyIncome')} onEdit={(r) => setEditing({ kind: 'income', existing: r })} />
           <RecurringSection title={t('recurring.billsSection')} items={bills} empty={t('recurring.emptyBills')} onEdit={(r) => setEditing({ kind: 'expense', existing: r })} />
         </div>
-        <Card className="h-fit gap-2">
-          <CardHeader>
-            <CardTitle className="text-base">{t('overview.upcoming')}</CardTitle>
-          </CardHeader>
-          <CardContent>
+        <BoardFrame title={t('overview.upcoming')} className="h-fit">
+          <div className="px-4">
             <UpcomingList events={in30} emptyText={t('overview.upcomingEmpty')} />
-          </CardContent>
-        </Card>
+          </div>
+        </BoardFrame>
       </div>
 
       <Dialog open={editing !== null} onOpenChange={(o) => !o && setEditing(null)}>
@@ -86,43 +84,47 @@ export function RecurringSection({ title, items, empty, onEdit }: { title: strin
     .reduce((s, r) => s + (convertWithLookup(monthlyEquivalent(r.amount_minor!, r.frequency, r.interval_count), r.currency, d?.reporting ?? 'EUR', d!.lookup) ?? 0), 0)
 
   return (
-    <section>
-      {(title || total > 0) && (
-        <div className="mb-2 flex items-baseline justify-between px-1">
-          {title && <h2 className="text-sm font-medium text-muted-foreground">{title}</h2>}
-          {total > 0 && <span className="num ml-auto text-xs text-muted-foreground">{t('recurring.perMonth', { amount: money(total, d?.reporting ?? 'EUR') })}</span>}
-        </div>
-      )}
+    <BoardFrame title={title} aside={total > 0 ? t('recurring.perMonth', { amount: money(total, d?.reporting ?? 'EUR') }) : undefined}>
       {items.length === 0 ? (
-        <p className="rounded-lg border border-dashed px-4 py-6 text-center text-sm text-muted-foreground">{empty}</p>
+        <p className="px-4 py-6 text-center text-sm text-muted-foreground">{empty}</p>
       ) : (
-        <Card className="gap-0 divide-y p-0">
+        <ul>
           {items.map((r) => {
             const next = r.is_active && d ? nextOccurrence({ ...r }, d.today, d.recurrenceOptions) : null
             const acc = r.account_id ? accountsById.get(r.account_id) : undefined
             const schedule = r.frequency === 'once' ? date(r.start_date) : `${t(`frequencies.${r.frequency}`)}${r.day_of_month ? ` · ${t('common.day')} ${r.day_of_month}` : ''}`
-            const Row = onEdit ? 'button' : 'div'
-            return (
-              <Row key={r.id} type={onEdit ? 'button' : undefined} onClick={onEdit ? () => onEdit(r) : undefined} className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-muted/40">
-                <div className="min-w-0 flex-1">
-                  <p className="flex items-center gap-2 truncate text-sm font-medium">
+            const inner = (
+              <>
+                <span className={cn('board-fig text-lg leading-none font-semibold uppercase', !next && 'text-muted-foreground')}>{next ? date(next.due, 'short') : '—'}</span>
+                <span className="min-w-0">
+                  <span className="flex items-center gap-2 truncate font-medium">
                     {r.name}
-                    {!r.is_active && <Badge variant="secondary" className="h-4 px-1.5 text-[10px]">{t('recurring.inactive')}</Badge>}
-                  </p>
-                  <p className="truncate text-xs text-muted-foreground">
-                    {[schedule, acc?.name, next ? t('recurring.next', { date: date(next.due, 'short') }) : null].filter(Boolean).join(' · ')}
-                  </p>
-                </div>
+                    {!r.is_active && <Badge variant="secondary">{t('recurring.inactive')}</Badge>}
+                  </span>
+                  <span className="block truncate text-xs text-muted-foreground">{[schedule, acc?.name].filter(Boolean).join(' · ')}</span>
+                </span>
                 {r.amount_minor !== null ? (
-                  <Money minor={r.amount_minor} currency={r.currency} className="text-sm font-medium" tone={r.is_active ? 'none' : 'muted'} />
+                  <Money minor={r.amount_minor} currency={r.currency} className="board-fig text-lg font-semibold" tone={r.is_active ? (r.kind === 'income' ? 'positive' : 'none') : 'muted'} />
                 ) : (
                   <span className="text-xs text-muted-foreground">{t('recurring.unknownAmount')}</span>
                 )}
-              </Row>
+              </>
+            )
+            const rowClass = 'grid w-full grid-cols-[4rem_minmax(0,1fr)_auto] items-center gap-x-3 border-b px-4 py-2.5 text-left last:border-b-0'
+            return (
+              <li key={r.id}>
+                {onEdit ? (
+                  <button type="button" onClick={() => onEdit(r)} className={cn(rowClass, 'transition-colors hover:bg-accent')}>
+                    {inner}
+                  </button>
+                ) : (
+                  <div className={rowClass}>{inner}</div>
+                )}
+              </li>
             )
           })}
-        </Card>
+        </ul>
       )}
-    </section>
+    </BoardFrame>
   )
 }

@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T11:31:10.988857+00:00",
+  "title": "Design System: FinPilot",
+  "extensions": {
+    "colorMeta": {
+      "platform-paper": {
+        "role": "neutral",
+        "displayName": "Platform Paper",
+        "tonalRamp": [
+          "#1c1c19",
+          "#3a3a35",
+          "#5a5a54",
+          "#7d7d76",
+          "#a2a29b",
+          "#c7c7c0",
+          "#e3e3dd",
+          "#f3f3ef"
+        ]
+      },
+      "timetable-ink": {
+        "role": "primary",
+        "displayName": "Timetable Ink",
+        "tonalRamp": [
+          "#0b0c0e",
+          "#131518",
+          "#24272b",
+          "#3a3d43",
+          "#585b54",
+          "#8a8c84",
+          "#c4c5be",
+          "#ecece6"
+        ]
+      },
+      "ticket-white": {
+        "role": "neutral",
+        "displayName": "Ticket White",
+        "tonalRamp": [
+          "#3a3a38",
+          "#5c5c5a",
+          "#7f7f7c",
+          "#a3a3a0",
+          "#c6c6c3",
+          "#e2e2df",
+          "#f5f5f3",
+          "#ffffff"
+        ]
+      },
+      "stone-rule": {
+        "role": "neutral",
+        "displayName": "Stone Rule",
+        "tonalRamp": [
+          "#2a2d32",
+          "#45473f",
+          "#62645d",
+          "#808279",
+          "#9fa198",
+          "#bdbeb7",
+          "#d9dad4",
+          "#ecede8"
+        ]
+      },
+      "ballast-grey": {
+        "role": "neutral",
+        "displayName": "Ballast Grey",
+        "tonalRamp": [
+          "#3a3d43",
+          "#55574f",
+          "#70726a",
+          "#8a8c84",
+          "#a7a8a1",
+          "#c4c5be",
+          "#dcddd7",
+          "#efefea"
+        ]
+      },
+      "concourse-grey": {
+        "role": "neutral",
+        "displayName": "Concourse Grey",
+        "tonalRamp": [
+          "#23262a",
+          "#3c3e39",
+          "#5a5c55",
+          "#7a7c74",
+          "#9c9d96",
+          "#c0c1ba",
+          "#e8e8e2",
+          "#f5f5f1"
+        ]
+      },
+      "worn-ink": {
+        "role": "neutral",
+        "displayName": "Worn Ink",
+        "tonalRamp": [
+          "#1c1d1a",
+          "#2f312d",
+          "#44463f",
+          "#585b54",
+          "#7c7e78",
+          "#a4a69e",
+          "#cbccc5",
+          "#ecece6"
+        ]
+      },
+      "signal-orange": {
+        "role": "secondary",
+        "displayName": "Signal Orange",
+        "tonalRamp": [
+          "#3d1606",
+          "#6e2709",
+          "#b23c0c",
+          "#e24d13",
+          "#ff5a1f",
+          "#ff8f63",
+          "#ffc2a6",
+          "#fff0e8"
+        ]
+      },
+      "signal-ink": {
+        "role": "secondary",
+        "displayName": "Signal Ink",
+        "tonalRamp": [
+          "#2b1a12",
+          "#5a220a",
+          "#8a2f0b",
+          "#b23c0c",
+          "#d5501a",
+          "#ff8f63",
+          "#ffc2a6",
+          "#fff0e8"
+        ]
+      },
+      "signal-wash": {
+        "role": "secondary",
+        "displayName": "Signal Wash",
+        "tonalRamp": [
+          "#2b1a12",
+          "#5a220a",
+          "#b23c0c",
+          "#ff5a1f",
+          "#ff8f63",
+          "#ffc2a6",
+          "#ffe0d1",
+          "#fff0e8"
+        ]
+      },
+      "arrival-green": {
+        "role": "tertiary",
+        "displayName": "Arrival Green",
+        "tonalRamp": [
+          "#0b2e1b",
+          "#124a2d",
+          "#1f7a4a",
+          "#2c9a5f",
+          "#5cc48c",
+          "#8fd8b0",
+          "#c4ecd5",
+          "#ebf8f0"
+        ]
+      },
+      "stop-red": {
+        "role": "error",
+        "displayName": "Stop Red",
+        "tonalRamp": [
+          "#3a0a0d",
+          "#650f14",
+          "#951c22",
+          "#c0262d",
+          "#e0474e",
+          "#f0646a",
+          "#f7a9ac",
+          "#fdecec"
+        ]
+      },
+      "rail-accent": {
+        "role": "neutral",
+        "displayName": "Rail Accent",
+        "tonalRamp": [
+          "#0b0c0e",
+          "#131518",
+          "#1d2024",
+          "#24272b",
+          "#2b2f35",
+          "#3a3d43",
+          "#585b54",
+          "#8a8c84"
+        ]
+      },
+      "rail-text": {
+        "role": "neutral",
+        "displayName": "Rail Text",
+        "tonalRamp": [
+          "#585b54",
+          "#7c7e78",
+          "#a4a69e",
+          "#b4b6ae",
+          "#c9cac3",
+          "#d9dad4",
+          "#ecece6",
+          "#f3f3ef"
+        ]
+      },
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "tonalRamp": [
+          "#050607",
+          "#0b0c0e",
+          "#0f1113",
+          "#191c20",
+          "#23262a",
+          "#2a2d32",
+          "#3a3d43",
+          "#585b54"
+        ]
+      },
+      "night-card": {
+        "role": "neutral",
+        "displayName": "Night Card",
+        "tonalRamp": [
+          "#0b0c0e",
+          "#0f1113",
+          "#191c20",
+          "#1b1d21",
+          "#23262a",
+          "#2a2d32",
+          "#3a3d43",
+          "#585b54"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "tonalRamp": [
+          "#585b54",
+          "#7c7e78",
+          "#a4a69e",
+          "#c9cac3",
+          "#d9dad4",
+          "#ecece6",
+          "#f3f3ef",
+          "#fafaf8"
+        ]
+      },
+      "night-board-head": {
+        "role": "neutral",
+        "displayName": "Night Board Head",
+        "tonalRamp": [
+          "#0f1113",
+          "#191c20",
+          "#23262a",
+          "#2b2f35",
+          "#3a3d43",
+          "#585b54",
+          "#7c7e78",
+          "#a4a69e"
+        ]
+      },
+      "night-signal": {
+        "role": "secondary",
+        "displayName": "Night Signal",
+        "tonalRamp": [
+          "#2b1a12",
+          "#6e2709",
+          "#b23c0c",
+          "#ff5a1f",
+          "#ff6a33",
+          "#ff8f63",
+          "#ffc2a6",
+          "#fff0e8"
+        ]
+      },
+      "night-arrival": {
+        "role": "tertiary",
+        "displayName": "Night Arrival",
+        "tonalRamp": [
+          "#0b2e1b",
+          "#124a2d",
+          "#1f7a4a",
+          "#2c9a5f",
+          "#5cc48c",
+          "#8fd8b0",
+          "#c4ecd5",
+          "#ebf8f0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Available to spend figure, once per screen."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page heading (the long date on Overview), 28px phone / 32px desktop."
+      },
+      "title": {
+        "displayName": "Board Title",
+        "purpose": "Uppercase board heads: 24px lead, 18px board, 16px quiet."
+      },
+      "figure": {
+        "displayName": "Board Figure",
+        "purpose": "Dates and amounts on boards, tabular lining numerals."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Names, sentences and platform line labels; 15px base, 14px secondary."
+      },
+      "label": {
+        "displayName": "Board Label",
+        "purpose": "Board column headers and rail nav group names."
+      }
+    },
+    "shadows": [
+      {
+        "name": "overlay",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "purpose": "Popovers, menus and select lists only. Boards, cards and panels are flat."
+      }
+    ],
+    "motion": [
+      {
+        "name": "board-flip",
+        "value": "360ms cubic-bezier(0.16, 1, 0.3, 1); rotateX(-70deg) + opacity 0 to rest; transform-origin top",
+        "purpose": "The one signature motion: a lit row arriving on the departure board."
+      },
+      {
+        "name": "control-state",
+        "value": "150ms (background-color, color, transform)",
+        "purpose": "Button hover and the 1px press nudge."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition durations 0.01ms",
+        "purpose": "prefers-reduced-motion collapses all motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink plate for the page's main verb, e.g. Record transaction.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M12 5v14\"/></svg>Record transaction</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;background:#131518;color:#f3f3ef;border:0;border-radius:3px;font:600 14px Barlow,ui-sans-serif,sans-serif;cursor:pointer;transition:background-color 150ms,transform 150ms}.ds-btn-primary:hover{background:rgb(19 21 24 / .9)}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 3px rgb(255 90 31 / .5)}"
+    },
+    {
+      "name": "Row Verb Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Outline verb on each board row: Mark paid, Pay card, Record.",
+      "html": "<button class=\"ds-btn-outline\">Mark paid</button>",
+      "css": ".ds-btn-outline{height:32px;padding:0 12px;background:#f3f3ef;color:#131518;border:1px solid #d9dad4;border-radius:1px;font:600 14px Barlow,ui-sans-serif,sans-serif;cursor:pointer;transition:background-color 150ms,transform 150ms}.ds-btn-outline:hover{background:#ebebe5}.ds-btn-outline:active{transform:translateY(1px)}.ds-btn-outline:focus-visible{outline:none;border-color:#ff5a1f;box-shadow:0 0 0 3px rgb(255 90 31 / .5)}"
+    },
+    {
+      "name": "Quick Add Plate",
+      "kind": "button",
+      "refersTo": "button-quick-add",
+      "description": "Phone bottom-bar centre button; the one orange plate.",
+      "html": "<div class=\"ds-qa-bar\"><button class=\"ds-qa\" aria-label=\"Add transaction\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M12 5v14\"/></svg></button></div>",
+      "css": ".ds-qa-bar{background:#131518;padding:8px;display:flex;justify-content:center}.ds-qa{width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:#ff5a1f;color:#131518;border:0;border-radius:3px;cursor:pointer;transition:transform 150ms}.ds-qa:active{transform:scale(.95)}.ds-qa:focus-visible{outline:2px solid #ff5a1f;outline-offset:2px}"
+    },
+    {
+      "name": "Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Condensed uppercase tag with a 2px corner.",
+      "html": "<span class=\"ds-badge\">Monthly</span> <span class=\"ds-badge ds-badge-outline\">Expected</span>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;padding:2px 6px;border:1px solid transparent;border-radius:2px;background:#131518;color:#f3f3ef;font:600 11px 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.025em;text-transform:uppercase}.ds-badge-outline{background:transparent;color:#131518;border-color:#d9dad4}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Hairline field with a signal focus ring.",
+      "html": "<input class=\"ds-input\" placeholder=\"Search\">",
+      "css": ".ds-input{height:36px;width:240px;padding:4px 12px;background:transparent;color:#131518;border:1px solid #c4c5be;border-radius:1px;font:400 14px Barlow,ui-sans-serif,sans-serif;outline:none;transition:box-shadow 150ms,border-color 150ms}.ds-input::placeholder{color:#585b54}.ds-input:focus-visible{border-color:#ff5a1f;box-shadow:0 0 0 3px rgb(255 90 31 / .5)}"
+    },
+    {
+      "name": "Ink Rail",
+      "kind": "nav",
+      "refersTo": "nav-rail",
+      "description": "Desktop sidebar: ink rail, active slab with a signal square.",
+      "html": "<nav class=\"ds-rail\"><p class=\"ds-rail-label\">Money</p><a class=\"ds-rail-item is-active\" href=\"#\">Overview<span class=\"ds-rail-dot\"></span></a><a class=\"ds-rail-item\" href=\"#\">Accounts</a><a class=\"ds-rail-item\" href=\"#\">Transactions</a></nav>",
+      "css": ".ds-rail{width:240px;background:#131518;padding:20px 12px;display:grid;gap:2px}.ds-rail-label{margin:0;padding:0 12px 6px;color:rgb(201 202 195 / .6);font:600 12px 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase}.ds-rail-item{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:3px;color:#c9cac3;font:500 15px Barlow,sans-serif;text-decoration:none;transition:background-color 150ms,color 150ms}.ds-rail-item:hover{background:rgb(36 39 43 / .7);color:#fff}.ds-rail-item.is-active{background:#24272b;color:#fff}.ds-rail-dot{margin-left:auto;width:6px;height:6px;background:#ff5a1f}.ds-rail-item:focus-visible{outline:2px solid #ff5a1f;outline-offset:2px}"
+    },
+    {
+      "name": "Departure Board",
+      "kind": "custom",
+      "refersTo": "board-head-lead",
+      "description": "Lead board: ink head, tracked column labels, condensed dates and amounts, one lit row.",
+      "html": "<section class=\"ds-board\"><header class=\"ds-board-head\"><h2>Leaving</h2><span>Next 30 days</span></header><div class=\"ds-board-cols\"><span>Date</span><span>Item</span><span style=\"text-align:right\">Amount</span></div><div class=\"ds-board-row\"><span class=\"ds-fig ds-date\">30 NOV</span><span>Room rent<small>Demo account</small></span><span class=\"ds-fig ds-amt\">-€620.00</span></div><div class=\"ds-board-row is-lit\"><span class=\"ds-fig ds-date\">20 DEC</span><span>Card statement<small><i></i>Due before income</small></span><span class=\"ds-fig ds-amt\">-€370.90</span></div></section>",
+      "css": ".ds-board{width:520px;background:#fff;border:1px solid #d9dad4;border-radius:3px;overflow:hidden;color:#131518;font:400 15px Barlow,sans-serif}.ds-board-head{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:10px 16px;background:#131518;color:#f3f3ef;border-bottom:3px solid #c4c5be}.ds-board-head h2{margin:0;font:600 24px/1.25 'Barlow Condensed',sans-serif;letter-spacing:.025em;text-transform:uppercase}.ds-board-head span{font-size:12px;opacity:.75}.ds-board-cols,.ds-board-row{display:grid;grid-template-columns:4.5rem 1fr auto;gap:0 12px;align-items:center;padding:0 16px}.ds-board-cols{height:36px;border-bottom:1px solid #d9dad4;color:#585b54;font:600 12px 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase}.ds-board-row{min-height:64px;border-bottom:1px solid #d9dad4;font-weight:500}.ds-board-row:last-child{border-bottom:0}.ds-board-row small{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:400;color:#585b54}.ds-fig{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-variant-numeric:tabular-nums lining-nums;letter-spacing:.01em}.ds-date{font-size:24px;line-height:1}.ds-amt{font-size:20px}.ds-board-row.is-lit{background:#fff0e8;animation:ds-flip 360ms cubic-bezier(.16,1,.3,1) both;transform-origin:top}.ds-board-row.is-lit .ds-date,.ds-board-row.is-lit small{color:#b23c0c;font-weight:600}.ds-board-row.is-lit i{width:6px;height:6px;background:#ff5a1f}@keyframes ds-flip{from{transform:rotateX(-70deg);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.ds-board-row.is-lit{animation:none}}"
+    },
+    {
+      "name": "Platform Panel",
+      "kind": "card",
+      "refersTo": "board-head",
+      "description": "Ink panel: the arithmetic first, the spendable figure last.",
+      "html": "<section class=\"ds-platform\"><h2>Free until Sat 28 Nov</h2><dl><div><dt><b>+</b>Spendable balances</dt><dd>€1,283.30</dd></div><div><dt><b>−</b>Reserved for card</dt><dd>€370.90</dd></div><div><dt><b>−</b>Cash buffer</dt><dd>€500.00</dd></div></dl><footer><span>Available to spend</span><strong>€412.40</strong></footer></section>",
+      "css": ".ds-platform{width:368px;background:#131518;color:#f3f3ef;border-radius:3px;overflow:hidden;font:400 14px Barlow,sans-serif}.ds-platform h2{margin:0;padding:16px 20px 12px;color:#ff5a1f;font:600 18px 'Barlow Condensed',sans-serif;letter-spacing:.025em;text-transform:uppercase}.ds-platform dl{margin:0;padding:8px 20px;border-top:1px solid rgb(255 255 255 / .1)}.ds-platform dl div{display:flex;justify-content:space-between;padding:6px 0}.ds-platform dt{color:rgb(243 243 239 / .85)}.ds-platform dt b{display:inline-block;width:16px;font-weight:400;color:rgb(243 243 239 / .6)}.ds-platform dd{margin:0;font:400 16px 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}.ds-platform footer{display:flex;align-items:flex-end;justify-content:space-between;padding:12px 20px 16px;border-top:2px solid #ff5a1f}.ds-platform footer span{font-weight:600;padding-bottom:6px}.ds-platform strong{font:600 48px/1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums lining-nums}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Abfahrt Board",
+    "overview": "FinPilot reads like a German rail departure board printed in boarding-pass colours. Money is timetabled: departures (bills, card statements) are listed by date in big condensed figures, arrivals (income) sit on their own board, and the amount you can spend is what is left on the platform once the departures have gone. The screen is a set of boards on a warm off-white concourse, with an ink rail down the left.\n\nThe world is dense, ruled and calm. Hairline stone rules separate rows; ink heads cap the boards; nothing floats. Colour is almost absent: ink on paper, with green for arrivals and a single signal orange that only ever means \"this changed, act on it, or you are here\". Motion is one gesture, a lit row flipping into place like a split-flap panel.\n\nRejected: the KPI-card dashboard with a hero balance. The spendable number never stands alone; it always arrives at the bottom of its own arithmetic.",
+    "keyCharacteristics": [
+      "Ink-capped boards with hairline-ruled rows on a warm paper ground",
+      "Barlow Condensed for every time, figure and board head; Barlow for running text",
+      "Signal orange reserved for change, alerts and the active place",
+      "Expenses in plain ink, arrivals in green, never red for spending",
+      "Near-square corners (3px at most), no shadows on boards",
+      "One signature motion: the board flip"
+    ],
+    "rules": [
+      {
+        "name": "The Signal Rule",
+        "body": "Orange means change: an alert, a departure due before the next arrival, or where you are. If nothing has changed and nothing is active, no orange is on screen.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plain Ink Rule",
+        "body": "Spending is the normal state of a departure board. Expense amounts are timetable ink, never red or orange. Orange arrives only when a balance or a due date becomes a problem.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every money figure and date uses tabular, lining numerals so columns align down a board.",
+        "section": "typography"
+      },
+      {
+        "name": "The Condensed Voice Rule",
+        "body": "Times, figures and board heads are condensed; sentences and names are not.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Board Rule",
+        "body": "Anything bolted to the board is flat. If it is not an overlay, it has no shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** cap every primary list with an ink board head and rule its rows with stone hairlines.",
+      "**Do** set every date and amount in Barlow Condensed with tabular, lining numerals.",
+      "**Do** keep expenses in timetable ink and incoming money in arrival green.",
+      "**Do** reserve signal orange for alerts, departures due before income, focus and the active place; use Signal Ink when orange must be read as text on paper.",
+      "**Do** show the spendable amount only beneath the arithmetic that produced it.",
+      "**Do** keep corners at 3px or less and markers square.",
+      "**Do** honour reduced motion: the board flip and all transitions collapse to near zero."
+    ],
+    "donts": [
+      "**Don't** build KPI-card dashboards with a hero balance.",
+      "**Don't** colour spending red or orange.",
+      "**Don't** put shadows on boards, cards or panels; only overlays lift.",
+      "**Don't** use pill or circular shapes for markers, tags or plates.",
+      "**Don't** set orange text directly on paper or white; it fails contrast. Use Signal Ink."
+    ]
+  }
+}

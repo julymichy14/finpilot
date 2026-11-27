@@ -1,93 +1,110 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
-@import '@fontsource-variable/geist';
-@import '@fontsource-variable/geist-mono';
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow/700.css';
+@import '@fontsource/barlow-condensed/500.css';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
 
 @custom-variant dark (&:is(.dark *));
 
 /*
-  FinPilot palette: warm-neutral surfaces, one ink-green accent.
-  Semantic money colours (positive / negative / warning) are separate from the brand accent
-  so a green button is never confused with a positive balance.
+  FinPilot world: a departure board in boarding-pass colours.
+  Warm off-white ground, ink rail and board heads, stone hairlines.
+  Signal orange is reserved for change: alerts, due-before-income, the active place.
+  Arrivals (income) are green. Expenses are plain ink, never red.
 */
 :root {
-  --radius: 0.5rem;
-  --background: oklch(0.985 0.002 120);
-  --foreground: oklch(0.2 0.01 160);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.01 160);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.01 160);
-  --primary: oklch(0.42 0.07 165);
-  --primary-foreground: oklch(0.985 0.005 160);
-  --secondary: oklch(0.955 0.004 140);
-  --secondary-foreground: oklch(0.25 0.01 160);
-  --muted: oklch(0.955 0.004 140);
-  --muted-foreground: oklch(0.5 0.01 160);
-  --accent: oklch(0.945 0.012 165);
-  --accent-foreground: oklch(0.25 0.03 165);
-  --destructive: oklch(0.55 0.2 25);
-  --border: oklch(0.91 0.005 140);
-  --input: oklch(0.89 0.005 140);
-  --ring: oklch(0.42 0.07 165);
-  --positive: oklch(0.5 0.12 155);
-  --negative: oklch(0.55 0.19 25);
-  --warning: oklch(0.65 0.14 70);
-  --chart-1: oklch(0.45 0.08 165);
-  --chart-2: oklch(0.62 0.12 70);
-  --chart-3: oklch(0.55 0.1 250);
-  --chart-4: oklch(0.6 0.14 25);
-  --chart-5: oklch(0.7 0.06 165);
-  --sidebar: oklch(0.97 0.003 130);
-  --sidebar-foreground: oklch(0.25 0.01 160);
-  --sidebar-primary: oklch(0.42 0.07 165);
-  --sidebar-primary-foreground: oklch(0.985 0.005 160);
-  --sidebar-accent: oklch(0.93 0.006 140);
-  --sidebar-accent-foreground: oklch(0.2 0.01 160);
-  --sidebar-border: oklch(0.91 0.005 140);
-  --sidebar-ring: oklch(0.42 0.07 165);
+  --radius: 3px;
+  --background: #f3f3ef;
+  --foreground: #131518;
+  --card: #ffffff;
+  --card-foreground: #131518;
+  --popover: #ffffff;
+  --popover-foreground: #131518;
+  --primary: #131518;
+  --primary-foreground: #f3f3ef;
+  --secondary: #e8e8e2;
+  --secondary-foreground: #131518;
+  --muted: #e8e8e2;
+  --muted-foreground: #585b54;
+  --accent: #ebebe5;
+  --accent-foreground: #131518;
+  --destructive: #c0262d;
+  --border: #d9dad4;
+  --input: #c4c5be;
+  --ring: #ff5a1f;
+  --signal: #ff5a1f;
+  --signal-ink: #b23c0c;
+  --signal-wash: #fff0e8;
+  --positive: #1f7a4a;
+  --negative: #b23c0c;
+  --warning: #b23c0c;
+  --board-head: #131518;
+  --board-head-foreground: #f3f3ef;
+  --chart-1: #131518;
+  --chart-2: #ff5a1f;
+  --chart-3: #8a8c84;
+  --chart-4: #1f7a4a;
+  --chart-5: #c4c5be;
+  --sidebar: #131518;
+  --sidebar-foreground: #c9cac3;
+  --sidebar-primary: #ff5a1f;
+  --sidebar-primary-foreground: #131518;
+  --sidebar-accent: #24272b;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #24272b;
+  --sidebar-ring: #ff5a1f;
 }
 
 .dark {
-  --background: oklch(0.17 0.006 165);
-  --foreground: oklch(0.94 0.005 140);
-  --card: oklch(0.205 0.007 165);
-  --card-foreground: oklch(0.94 0.005 140);
-  --popover: oklch(0.22 0.007 165);
-  --popover-foreground: oklch(0.94 0.005 140);
-  --primary: oklch(0.74 0.09 165);
-  --primary-foreground: oklch(0.18 0.02 165);
-  --secondary: oklch(0.26 0.008 165);
-  --secondary-foreground: oklch(0.94 0.005 140);
-  --muted: oklch(0.25 0.008 165);
-  --muted-foreground: oklch(0.68 0.01 150);
-  --accent: oklch(0.28 0.02 165);
-  --accent-foreground: oklch(0.94 0.005 140);
-  --destructive: oklch(0.65 0.19 25);
-  --border: oklch(0.29 0.008 165);
-  --input: oklch(0.32 0.008 165);
-  --ring: oklch(0.74 0.09 165);
-  --positive: oklch(0.74 0.13 155);
-  --negative: oklch(0.7 0.16 25);
-  --warning: oklch(0.8 0.13 75);
-  --chart-1: oklch(0.74 0.09 165);
-  --chart-2: oklch(0.8 0.12 75);
-  --chart-3: oklch(0.7 0.1 250);
-  --chart-4: oklch(0.7 0.15 25);
-  --chart-5: oklch(0.55 0.05 165);
-  --sidebar: oklch(0.155 0.006 165);
-  --sidebar-foreground: oklch(0.9 0.005 140);
-  --sidebar-primary: oklch(0.74 0.09 165);
-  --sidebar-primary-foreground: oklch(0.18 0.02 165);
-  --sidebar-accent: oklch(0.24 0.008 165);
-  --sidebar-accent-foreground: oklch(0.94 0.005 140);
-  --sidebar-border: oklch(0.26 0.008 165);
-  --sidebar-ring: oklch(0.74 0.09 165);
+  --background: #0f1113;
+  --foreground: #ecece6;
+  --card: #191c20;
+  --card-foreground: #ecece6;
+  --popover: #1b1d21;
+  --popover-foreground: #ecece6;
+  --primary: #ecece6;
+  --primary-foreground: #131518;
+  --secondary: #23262a;
+  --secondary-foreground: #ecece6;
+  --muted: #202327;
+  --muted-foreground: #a4a69e;
+  --accent: #23262a;
+  --accent-foreground: #ecece6;
+  --destructive: #f0646a;
+  --border: #2a2d32;
+  --input: #3a3d43;
+  --ring: #ff6a33;
+  --signal: #ff6a33;
+  --signal-ink: #ff8f63;
+  --signal-wash: #2b1a12;
+  --positive: #5cc48c;
+  --negative: #ff8f63;
+  --warning: #ff8f63;
+  --board-head: #2b2f35;
+  --board-head-foreground: #f3f3ef;
+  --chart-1: #ecece6;
+  --chart-2: #ff6a33;
+  --chart-3: #7c7e78;
+  --chart-4: #5cc48c;
+  --chart-5: #3a3d43;
+  --sidebar: #0b0c0e;
+  --sidebar-foreground: #b4b6ae;
+  --sidebar-primary: #ff6a33;
+  --sidebar-primary-foreground: #0b0c0e;
+  --sidebar-accent: #1d2024;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1d2024;
+  --sidebar-ring: #ff6a33;
 }
 
 @theme inline {
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+  --font-board: 'Barlow Condensed', 'Barlow', ui-sans-serif, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -113,6 +130,11 @@
   --color-positive: var(--positive);
   --color-negative: var(--negative);
   --color-warning: var(--warning);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-signal-wash: var(--signal-wash);
+  --color-board-head: var(--board-head);
+  --color-board-head-foreground: var(--board-head-foreground);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -134,20 +156,77 @@
   }
   html {
     -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--input) transparent;
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: 'cv11', 'ss01';
+    font-size: 15px;
+    caret-color: var(--signal);
+  }
+  ::selection {
+    background: var(--signal);
+    color: #131518;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--input);
+    border: 3px solid var(--background);
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-board);
+    text-wrap: balance;
   }
   /* Financial figures always use tabular numerals so columns line up. */
   .num {
-    font-variant-numeric: tabular-nums;
-    font-feature-settings: 'tnum';
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  /* Timetable figures: condensed, tabular, the board's voice for dates and amounts. */
+  .board-fig {
+    font-family: var(--font-board);
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: 0.01em;
+  }
+  .board-label {
+    font-family: var(--font-board);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+/* A changed row arrives lit and settles: the board's one signature motion. */
+@keyframes board-flip {
+  from {
+    transform: rotateX(-70deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.board-row-enter {
+  animation: board-flip 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: top;
 }

@@ -342,7 +342,7 @@ export function TransactionForm({
               title={m === 'card_payment' && cards.length === 0 ? t('transactions.noCards') : undefined}
               className={cn(
                 'flex-1 rounded-md px-2.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors disabled:opacity-40',
-                v.mode === m ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground',
+                v.mode === m ? 'bg-background text-foreground' : 'text-muted-foreground hover:text-foreground',
               )}
             >
               {t(`kinds.${m}` as TKey)}

@@ -74,7 +74,7 @@ export function RatesEditor({ suggestPairs = [] }: { suggestPairs?: CurrencyCode
               </span>
               <span className="flex items-center gap-2">
                 <span className="text-xs text-muted-foreground">{date(r.rate_date)}</span>
-                <Button variant="ghost" size="icon" className="size-7" onClick={() => remove.mutate(r.id)} aria-label={t('common.delete')}>
+                <Button variant="ghost" size="icon" onClick={() => remove.mutate(r.id)} aria-label={t('common.delete')}>
                   <Trash2 className="size-3.5" />
                 </Button>
               </span>

@@ -2,12 +2,12 @@ import { Archive, ArchiveRestore, History, MoreHorizontal, Pencil, Plus, Scale, 
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { Field } from '@/components/form/fields'
+import { BoardFrame } from '@/components/BoardFrame'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Money } from '@/components/Money'
 import { EmptyState, ErrorState, PageSkeleton } from '@/components/states'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
@@ -77,16 +77,13 @@ export function AccountsPage() {
           action={<Button onClick={() => setEditing({})}>{t('accounts.add')}</Button>}
         />
       ) : (
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-8">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
           {ORDER.map((type) => {
             const list = visible.filter((a) => a.type === type)
             if (list.length === 0) return null
             return (
-              <section key={type} aria-labelledby={`acc-${type}`}>
-                <h2 id={`acc-${type}`} className="mb-3 text-sm font-medium text-muted-foreground">
-                  {t(`accountTypesPlural.${type}`)}
-                </h2>
-                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              <BoardFrame key={type} id={`acc-${type}`} title={t(`accountTypesPlural.${type}`)}>
+                <ul>
                   {list.map((a) => (
                     <AccountCard
                       key={a.id}
@@ -98,8 +95,8 @@ export function AccountsPage() {
                       onArchive={(v) => setArchived(a, v)}
                     />
                   ))}
-                </div>
-              </section>
+                </ul>
+              </BoardFrame>
             )
           })}
         </div>
@@ -155,82 +152,78 @@ function AccountCard({
   const due = d?.cardDues.find((c) => c.accountId === account.id)?.dueDate
   const utilization = card?.credit_limit_minor ? Math.min(100, Math.round((owed / card.credit_limit_minor) * 100)) : null
 
+  const meta = [account.institution, account.currency, account.country].filter(Boolean).join(' · ')
   return (
-    <Card className="gap-0 p-4">
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <p className="truncate font-medium">{account.name}</p>
-          <p className="truncate text-xs text-muted-foreground">
-            {[account.institution, account.currency, account.country].filter(Boolean).join(' · ')}
-          </p>
-        </div>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="-mt-1 -mr-2 size-8" aria-label={t('common.edit')}>
-              <MoreHorizontal className="size-4" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem onSelect={onEdit}>
-              <Pencil className="size-4" />
-              {t('common.edit')}
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={onReconcile} disabled={Boolean(account.archived_at)}>
-              <Scale className="size-4" />
-              {t('accounts.reconcile')}
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={onHistory}>
-              <History className="size-4" />
-              {t('common.history')}
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => onArchive(!account.archived_at)}>
-              {account.archived_at ? <ArchiveRestore className="size-4" /> : <Archive className="size-4" />}
-              {account.archived_at ? t('common.unarchive') : t('common.archive')}
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+    <li className="grid grid-cols-[minmax(0,1fr)_auto_2.75rem] items-center gap-x-4 gap-y-1 border-b px-4 py-3 last:border-b-0 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_10rem_2.75rem]">
+      <div className="min-w-0">
+        <p className="flex items-center gap-2 truncate font-medium">
+          {account.name}
+          {account.archived_at && <Badge variant="secondary">{t('accounts.archived')}</Badge>}
+          {account.is_emergency_fund && <Badge variant="outline">{t('accounts.emergency')}</Badge>}
+          {!isCard && !account.is_emergency_fund && (!account.include_in_available || (account.currency !== reporting && !fin.settings?.count_foreign_in_available)) && (
+            <Badge variant="outline">{t('accounts.excluded')}</Badge>
+          )}
+        </p>
+        {meta && <p className="truncate text-xs text-muted-foreground">{meta}</p>}
       </div>
 
-      <div className="mt-4">
-        <p className="text-xs text-muted-foreground">{isCard ? (balance > 0 ? t('accounts.inCredit') : t('accounts.owed')) : t('accounts.balance')}</p>
-        <p className="text-2xl font-semibold tracking-tight">
-          <Money minor={isCard ? (balance > 0 ? balance : owed) : balance} currency={account.currency} tone={!isCard && balance < 0 ? 'negative' : 'none'} />
-        </p>
+      <div className="col-span-3 row-start-2 grid gap-1.5 text-xs md:col-span-1 md:row-start-auto">
+        {isCard && due && (
+          <p className="flex justify-between gap-3 md:justify-start">
+            <span className="text-muted-foreground">{t('creditCard.nextPayment')}</span>
+            <span className="board-fig text-sm font-semibold uppercase">{date(due, 'short')}</span>
+          </p>
+        )}
+        {utilization !== null && (
+          <div className="flex items-center gap-2">
+            <span className="text-muted-foreground">{t('creditCard.utilization')}</span>
+            <Progress value={utilization} aria-label={t('creditCard.utilization')} className="h-1.5 max-w-32" />
+            <span className="num">{utilization}%</span>
+          </div>
+        )}
         {account.currency !== reporting && (
-          <p className="num text-xs text-muted-foreground">
+          <p className="num text-muted-foreground">
             {converted !== null ? t('accounts.converted', { amount: money(converted, reporting) }) : t('accounts.missingRate', { currency: account.currency })}
           </p>
         )}
       </div>
 
-      {isCard && (
-        <div className="mt-3 grid gap-2 text-xs">
-          {due && (
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">{t('creditCard.nextPayment')}</span>
-              <span className="num font-medium">{date(due)}</span>
-            </div>
-          )}
-          {utilization !== null && (
-            <div className="grid gap-1">
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">{t('creditCard.utilization')}</span>
-                <span className="num">{utilization}%</span>
-              </div>
-              <Progress value={utilization} aria-label={t('creditCard.utilization')} />
-            </div>
-          )}
-        </div>
-      )}
-
-      <div className="mt-3 flex flex-wrap gap-1.5">
-        {account.archived_at && <Badge variant="secondary">{t('accounts.archived')}</Badge>}
-        {account.is_emergency_fund && <Badge variant="outline">{t('accounts.emergency')}</Badge>}
-        {!isCard && !account.is_emergency_fund && (!account.include_in_available || (account.currency !== reporting && !fin.settings?.count_foreign_in_available)) && (
-          <Badge variant="outline">{t('accounts.excluded')}</Badge>
-        )}
+      <div className="text-right">
+        <p className="text-xs text-muted-foreground">{isCard ? (balance > 0 ? t('accounts.inCredit') : t('accounts.owed')) : t('accounts.balance')}</p>
+        <Money
+          minor={isCard ? (balance > 0 ? balance : owed) : balance}
+          currency={account.currency}
+          tone={!isCard && balance < 0 ? 'negative' : 'none'}
+          className="board-fig text-2xl leading-tight font-semibold"
+        />
       </div>
-    </Card>
+
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon" aria-label={t("common.edit")}>
+            <MoreHorizontal className="size-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuItem onSelect={onEdit}>
+            <Pencil className="size-4" />
+            {t('common.edit')}
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={onReconcile} disabled={Boolean(account.archived_at)}>
+            <Scale className="size-4" />
+            {t('accounts.reconcile')}
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={onHistory}>
+            <History className="size-4" />
+            {t('common.history')}
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => onArchive(!account.archived_at)}>
+            {account.archived_at ? <ArchiveRestore className="size-4" /> : <Archive className="size-4" />}
+            {account.archived_at ? t('common.unarchive') : t('common.archive')}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </li>
   )
 }
 

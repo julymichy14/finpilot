@@ -22,13 +22,18 @@ function SideLink({ item, onNavigate }: { item: NavItem; onNavigate?: () => void
       onClick={onNavigate}
       className={({ isActive }) =>
         cn(
-          'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
-          isActive ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-sidebar-foreground/75 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground',
+          'group flex min-h-10 items-center gap-3 rounded-[var(--radius)] px-3 py-2 text-[15px] font-medium transition-colors',
+          isActive ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-sidebar-foreground hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground',
         )
       }
     >
-      <item.icon className="size-4" aria-hidden />
-      {t(item.label)}
+      {({ isActive }) => (
+        <>
+          <item.icon className={cn('size-4', isActive ? 'text-signal' : 'opacity-70')} aria-hidden />
+          <span className="flex-1">{t(item.label)}</span>
+          {isActive && <span className="size-1.5 bg-signal" aria-hidden />}
+        </>
+      )}
     </NavLink>
   )
 }
@@ -69,22 +74,22 @@ function Sidebar() {
     { key: 'plan', label: t('nav.plan') },
   ]
   return (
-    <aside className="sticky top-0 hidden h-dvh flex-col border-r border-sidebar-border bg-sidebar px-3 py-4 lg:flex">
-      <div className="mb-6 flex items-center gap-2.5 px-2">
+    <aside className="dark sticky top-0 hidden h-dvh flex-col bg-sidebar px-3 py-5 text-sidebar-foreground lg:flex">
+      <div className="mb-8 flex items-center gap-2.5 px-2">
         <Logo />
-        <span className="text-[15px] font-semibold tracking-tight">FinPilot</span>
+        <span className="font-[family-name:var(--font-board)] text-xl font-semibold tracking-wide text-white">FinPilot</span>
       </div>
       <nav className="flex flex-1 flex-col gap-5" aria-label="Main">
         {groups.map((g) => (
           <div key={g.key} className="grid gap-0.5">
-            {g.label && <p className="px-3 pb-1 text-[11px] font-medium tracking-wider text-muted-foreground uppercase">{g.label}</p>}
+            {g.label && <p className="board-label px-3 pb-1.5 text-sidebar-foreground/60">{g.label}</p>}
             {NAV.filter((n) => n.group === g.key).map((n) => (
               <SideLink key={n.to} item={n} />
             ))}
           </div>
         ))}
       </nav>
-      <div className="grid gap-1 border-t border-sidebar-border pt-3">
+      <div className="grid gap-1 border-t border-sidebar-border pt-3 text-sidebar-foreground">
         {NAV.filter((n) => n.group === 'bottom').map((n) => (
           <SideLink key={n.to} item={n} />
         ))}
@@ -94,7 +99,7 @@ function Sidebar() {
             <LogOut className="size-4" />
           </Button>
         </div>
-        <p className="truncate px-3 text-xs text-muted-foreground">{mode === 'local' ? t('settings.demoMode') : user?.email}</p>
+        <p className="truncate px-3 text-xs text-sidebar-foreground/70">{mode === 'local' ? t('settings.demoMode') : user?.email}</p>
       </div>
     </aside>
   )
@@ -105,12 +110,12 @@ function BottomNav() {
   const { openTransaction } = useQuickAdd()
   const { signOut } = useAuth()
   const [moreOpen, setMoreOpen] = useState(false)
-  const tab = 'flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-medium'
+  const tab = 'flex min-h-14 flex-1 flex-col items-center justify-center gap-1 text-[11px] font-semibold tracking-wide transition-colors'
   const primary = NAV.filter((n) => ['/', '/accounts'].includes(n.to))
   const secondary = NAV.filter((n) => ['/transactions'].includes(n.to))
   const more = NAV.filter((n) => !['/', '/accounts', '/transactions'].includes(n.to))
   const link = (n: NavItem) => (
-    <NavLink key={n.to} to={n.to} end={n.to === '/'} className={({ isActive }) => cn(tab, isActive ? 'text-primary' : 'text-muted-foreground')}>
+    <NavLink key={n.to} to={n.to} end={n.to === '/'} className={({ isActive }) => cn(tab, isActive ? 'text-signal' : 'text-sidebar-foreground')}>
       <n.icon className="size-5" aria-hidden />
       {t(n.label)}
     </NavLink>
@@ -119,27 +124,27 @@ function BottomNav() {
     <>
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-40 flex items-stretch border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 flex items-stretch bg-sidebar pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
         {primary.map(link)}
         <div className="flex flex-1 items-center justify-center">
           <button
             type="button"
             onClick={() => openTransaction()}
-            className="flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md active:scale-95"
+            className="flex size-12 items-center justify-center rounded-[var(--radius)] bg-signal text-[#131518] transition-transform active:scale-95"
             aria-label={t('transactions.add')}
           >
             <Plus className="size-5" />
           </button>
         </div>
         {secondary.map(link)}
-        <button type="button" className={cn(tab, 'text-muted-foreground')} onClick={() => setMoreOpen(true)}>
+        <button type="button" className={cn(tab, 'text-sidebar-foreground')} onClick={() => setMoreOpen(true)}>
           <Menu className="size-5" aria-hidden />
           {t('nav.more')}
         </button>
       </nav>
       <Sheet open={moreOpen} onOpenChange={setMoreOpen}>
-        <SheetContent side="bottom" className="pb-[calc(env(safe-area-inset-bottom)+1rem)]">
+        <SheetContent side="bottom" className="dark bg-sidebar pb-[calc(env(safe-area-inset-bottom)+1rem)] text-sidebar-foreground">
           <SheetHeader>
             <SheetTitle>{t('nav.more')}</SheetTitle>
             <SheetDescription className="sr-only">{t('nav.more')}</SheetDescription>
@@ -171,12 +176,12 @@ export function AppShell() {
         <Sidebar />
         <div className="flex min-w-0 flex-col">
           {mode === 'local' && (
-            <div className="border-b border-warning/30 bg-warning/10 px-4 py-1.5 text-center text-xs text-foreground/80">{t('app.demoBanner')}</div>
+            <div className="bg-signal-wash px-4 py-1.5 text-center text-xs text-foreground">{t('app.demoBanner')}</div>
           )}
-          <header className="sticky top-0 z-30 flex items-center justify-between border-b bg-background/95 px-4 py-2.5 pt-[calc(env(safe-area-inset-top)+0.625rem)] backdrop-blur lg:hidden">
+          <header className="sticky top-0 z-30 flex items-center justify-between bg-sidebar px-4 py-2.5 pt-[calc(env(safe-area-inset-top)+0.625rem)] text-white lg:hidden">
             <div className="flex items-center gap-2">
               <Logo className="size-6" />
-              <span className="font-semibold tracking-tight">FinPilot</span>
+              <span className="font-[family-name:var(--font-board)] text-lg font-semibold tracking-wide">FinPilot</span>
             </div>
           </header>
           <main className="mx-auto w-full max-w-6xl px-4 pt-6 pb-28 sm:px-6 lg:px-10 lg:pt-10 lg:pb-12">

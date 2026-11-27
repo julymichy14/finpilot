@@ -1,5 +1,5 @@
 import { Mail } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { useAuth } from '@/app/auth'
@@ -127,11 +127,23 @@ function SupabaseSignIn() {
   )
 }
 
+let sampleLinkUsed = false
+
 function DemoStart() {
   const { t } = useI18n()
   const { startDemo, store } = useAuth()
   const [busy, setBusy] = useState(false)
   const existing = hasLocalData()
+
+  // Demo deep link: /login#sample opens the fictional sample data (used for screenshots and reviews).
+  // Runs once per page load even under StrictMode's double effects, and clears the hash.
+  useEffect(() => {
+    if (window.location.hash !== '#sample' || sampleLinkUsed) return
+    sampleLinkUsed = true
+    history.replaceState(null, '', window.location.pathname)
+    void start(true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const start = async (withSample: boolean) => {
     setBusy(true)

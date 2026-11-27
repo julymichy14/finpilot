@@ -37,4 +37,11 @@ dev-dist
 
 # Local tooling
 .claude/
-.impeccable/
+.impeccable/hook.cache.json
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/review/
+.impeccable/tmp/
+.impeccable/build/
+.impeccable/config.local.json
+.taste-skill/
