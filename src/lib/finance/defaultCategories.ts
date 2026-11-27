@@ -1,0 +1,22 @@
+/** Generic built-in categories. Mirrors handle_new_user() in the security migration. */
+export const DEFAULT_CATEGORIES: ReadonlyArray<{ kind: 'income' | 'expense'; system_key: string; name: string; color: string; is_essential: boolean }> = [
+  { kind: 'income', system_key: 'salary', name: 'Salary', color: '#2f7d62', is_essential: false },
+  { kind: 'income', system_key: 'family_support', name: 'Family support', color: '#3d8a8a', is_essential: false },
+  { kind: 'income', system_key: 'refund_income', name: 'Refunds & reimbursements', color: '#5a8f5a', is_essential: false },
+  { kind: 'income', system_key: 'other_income', name: 'Other income', color: '#6b7f75', is_essential: false },
+  { kind: 'expense', system_key: 'rent', name: 'Rent', color: '#8a5a44', is_essential: true },
+  { kind: 'expense', system_key: 'insurance', name: 'Insurance', color: '#6a5a8a', is_essential: true },
+  { kind: 'expense', system_key: 'phone_internet', name: 'Phone & internet', color: '#4a6a8a', is_essential: true },
+  { kind: 'expense', system_key: 'subscriptions', name: 'Subscriptions', color: '#7a6a9a', is_essential: false },
+  { kind: 'expense', system_key: 'groceries', name: 'Groceries', color: '#5a8a4a', is_essential: true },
+  { kind: 'expense', system_key: 'hygiene', name: 'Hygiene & personal care', color: '#8a7a4a', is_essential: true },
+  { kind: 'expense', system_key: 'transport', name: 'Transport', color: '#4a7a8a', is_essential: true },
+  { kind: 'expense', system_key: 'education', name: 'Education', color: '#3a6a9a', is_essential: true },
+  { kind: 'expense', system_key: 'entertainment', name: 'Entertainment', color: '#9a5a7a', is_essential: false },
+  { kind: 'expense', system_key: 'dining', name: 'Eating out', color: '#a0663c', is_essential: false },
+  { kind: 'expense', system_key: 'shopping', name: 'Shopping', color: '#9a6a4a', is_essential: false },
+  { kind: 'expense', system_key: 'health', name: 'Health', color: '#4a8a7a', is_essential: true },
+  { kind: 'expense', system_key: 'holidays', name: 'Holidays & gifts', color: '#a04a4a', is_essential: false },
+  { kind: 'expense', system_key: 'fees_interest', name: 'Fees & interest', color: '#7a7a7a', is_essential: false },
+  { kind: 'expense', system_key: 'other_expense', name: 'Other', color: '#8a8a80', is_essential: false },
+]
